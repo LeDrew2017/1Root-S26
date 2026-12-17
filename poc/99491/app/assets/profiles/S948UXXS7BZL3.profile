@@ -1,4 +1,4 @@
-release=6.12.69-android16-6-p84ec37b-abogkiS948UXXS7BZL3-4k
+release=6.12.69-android16-6-p84ec37b-abogkiS948USQS7BZL3-4k
 site_slide_input=0xffffffc080384890
 site_cred=0xffffffc080144bc4
 site_paranoid=0xffffffc0826fb55c
