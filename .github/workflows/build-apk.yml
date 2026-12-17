@@ -25,7 +25,7 @@ jobs:
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
         with:
-          packages: 'platform-tools platforms;android-37 build-tools;37.0.0 ndk;27.2.12479018'
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0 ndk;27.2.12479018'
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -51,7 +51,7 @@ jobs:
         run: |
           APK=$(ls poc/99491/app/build/outputs/apk/release/*.apk | head -1)
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            VER="${GITHUB_REF#refs/tags/}"
+            VER="${GITHUB_REF#refs/tags/*}"
             OUT="1Root-S26-${VER}.apk"
           else
             OUT="1Root-S26.apk"
@@ -70,3 +70,4 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ steps.apk.outputs.file }}
+          
