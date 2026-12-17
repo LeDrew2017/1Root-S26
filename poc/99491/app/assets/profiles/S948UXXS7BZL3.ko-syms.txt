@@ -1,5 +1,5 @@
 # format: 1
-# kernel_release: 6.12.69-android16-6-p84ec37b-abogkiS948UXXS7BZL3-4k
+# kernel_release: 6.12.69-android16-6-p84ec37b-abogkiS948USQS7BZL3-4k
 # symbol_count: 251
 # note: link-time VAs; ko_patch adds the boot slide
 _printk 0xffffffc08010bde8
