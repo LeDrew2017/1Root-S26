@@ -30,7 +30,7 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: 9.3.1
+          gradle-version: 9.5.0
 
       - name: Build payload binary and stage assets
         working-directory: poc/99491/app
@@ -51,7 +51,7 @@ jobs:
         run: |
           APK=$(ls poc/99491/app/build/outputs/apk/release/*.apk | head -1)
           if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            VER="${GITHUB_REF#refs/tags/*}"
+            VER="${GITHUB_REF#refs/tags/}"
             OUT="1Root-S26-${VER}.apk"
           else
             OUT="1Root-S26.apk"
@@ -70,4 +70,3 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: ${{ steps.apk.outputs.file }}
-          
